@@ -16,6 +16,8 @@ export type SubscriptionRecord = {
   periodEnd: string | null;
   /** True when the subscription is set to cancel at the end of the period. */
   cancelScheduled: boolean;
+  /** Paddle customer ID (ctm_…), used to open the customer portal. */
+  customerId?: string;
   /** Set when the payment was fully refunded or charged back — access is removed regardless of status. */
   revoked?: boolean;
   updatedAt: string;
@@ -47,6 +49,7 @@ function toRecord(sub: Subscription, revoked?: boolean): SubscriptionRecord {
     plan: planForPrice(sub.items[0]?.price?.id),
     periodEnd: sub.currentBillingPeriod?.endsAt ?? null,
     cancelScheduled: sub.scheduledChange?.action === "cancel",
+    customerId: sub.customerId,
     ...(revoked ? { revoked: true } : {}),
     updatedAt: new Date().toISOString(),
   };
@@ -198,4 +201,55 @@ export async function getEntitlement(userId: string, opts: { forceSync?: boolean
     console.error("[entitlement] Paddle sync failed, using stored state", err);
     return computeEntitlement(meta);
   }
+}
+
+// ---------- customer actions (account page) ----------
+
+/**
+ * Cancel (renew = false) or resume (renew = true) the signed-in user's subscriptions.
+ * Cancelling an active subscription keeps Pro until the end of the paid period; a
+ * past-due or paused one has no paid time left, so it ends now.
+ * Only subscriptions stored on this user's own Clerk account are touched.
+ * Returns how many subscriptions were changed.
+ */
+export async function setRenewal(userId: string, renew: boolean): Promise<number> {
+  const { meta, email } = await readPaddleMetadata(userId);
+  // Re-read from Paddle first so we act on the current state.
+  const fresh = await syncAllFromPaddle(userId, email, meta);
+  const paddle = getPaddleClient();
+  let changed = 0;
+
+  for (const [id, rec] of Object.entries(fresh.subscriptions ?? {})) {
+    if (rec.revoked) continue;
+    if (renew) {
+      if (!grantsPro(rec) || !rec.cancelScheduled) continue;
+      // Removing the scheduled cancellation makes it renew again.
+      await paddle.subscriptions.update(id, { scheduledChange: null });
+    } else if (rec.status === "active" || rec.status === "trialing") {
+      if (rec.cancelScheduled) continue;
+      await paddle.subscriptions.cancel(id, { effectiveFrom: "next_billing_period" });
+    } else if (rec.status === "past_due" || rec.status === "paused") {
+      await paddle.subscriptions.cancel(id, { effectiveFrom: "immediately" });
+    } else {
+      continue;
+    }
+    await syncSubscription(userId, id);
+    changed++;
+  }
+  return changed;
+}
+
+/** A Paddle customer-portal link (invoices, payment method, cancel), or null if the user never bought. */
+export async function getPortalLink(userId: string): Promise<string | null> {
+  const { meta, email } = await readPaddleMetadata(userId);
+  const find = (m: PaddleMetadata) => Object.values(m.subscriptions ?? {}).find((r) => r.customerId)?.customerId;
+  // Records saved before customerId was stored need one sync.
+  const fresh = find(meta) ? meta : await syncAllFromPaddle(userId, email, meta);
+  const customerId = find(fresh);
+  if (!customerId) return null;
+  const subscriptionIds = Object.entries(fresh.subscriptions ?? {})
+    .filter(([, r]) => r.customerId === customerId && !r.revoked)
+    .map(([id]) => id);
+  const session = await getPaddleClient().customerPortalSessions.create(customerId, subscriptionIds);
+  return session.urls.general.overview;
 }
