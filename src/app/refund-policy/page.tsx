@@ -48,7 +48,7 @@ export default function RefundPolicyPage() {
           Sign in and open <Link href="/account">Account &amp; billing</Link>, then click <strong>Cancel subscription</strong>,
           or
         </li>
-        <li>use the “Manage subscription” link in your Paddle receipt email, or</li>
+        <li>use the subscription management link in your Paddle receipt email, or</li>
         <li>email {mail} and we will cancel it for you.</li>
       </ul>
       <p>

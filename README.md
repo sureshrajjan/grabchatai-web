@@ -1,6 +1,6 @@
 # GrabChatAI website
 
-Marketing site + Paddle Billing checkout for the GrabChatAI Chrome extension. Next.js 16 (App Router), React 19, Tailwind CSS 4.
+Marketing site + Paddle checkout for the GrabChatAI Chrome extension. Next.js 16 (App Router), React 19, Tailwind CSS 4.
 
 ## Local development
 
@@ -27,19 +27,25 @@ Pages: `/`, `/pricing`, `/faq`, `/docs`, `/docs/[slug]`, `/features/[slug]` (Cha
 
 ## Paddle setup
 
-Paddle is the Merchant of Record. Work in the sandbox (sandbox-vendors.paddle.com) first.
+Paddle is the Merchant of Record. Start in a sandbox account (sandbox-vendors.paddle.com), then repeat in the live account.
 
-1. **Catalog → Products**: Pro Monthly ($4.99/month) and Pro Yearly ($39.99/year), each with one price. Use the same prices as `site.ts`.
-2. **Developer tools → Authentication**: an API key (`pdl_sdbx_…` in sandbox) for `PADDLE_API_KEY`, and a client-side
-   token (`test_…`) for `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`. Sandbox vs. production is detected from these prefixes.
-3. **Checkout → Checkout settings**: set the *Default payment link* to `https://www.grabchatai.com/pricing`
-   (Paddle refuses to create transactions until this is set).
-4. **Developer tools → Notifications → New destination**: URL `https://www.grabchatai.com/api/webhooks/paddle`, events
-   `subscription.*`, `adjustment.created`, `adjustment.updated`. Copy its secret key to `PADDLE_WEBHOOK_SECRET`.
-5. Going live: switch to the `pdl_live_` key, `live_` client token, live price IDs and a live webhook secret, and get
-   `grabchatai.com` approved under **Checkout → Website approval**.
+1. **Catalog → Products**: create one product "GrabChatAI Pro" with two recurring prices, monthly and yearly, matching `site.ts`.
+   Put the `pri_…` IDs in `PADDLE_PRICE_ID_MONTHLY` / `PADDLE_PRICE_ID_YEARLY`.
+2. **Developer tools → Authentication**: create an API key (`PADDLE_API_KEY`, needs read/write on customers, transactions,
+   subscriptions, customer portal sessions) and a client-side token (`NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`).
+3. **Checkout → Checkout settings**: set the *default payment link* to `https://www.grabchatai.com/pricing`. Paddle needs it to
+   create transactions; the pricing page loads Paddle.js, which opens any `?_ptxn=` link. Approve the domain under
+   *Checkout → Website approval* (Paddle reviews the pricing, terms, privacy and refund pages, all linked from the footer).
+4. **Developer tools → Notifications**: add a destination `https://www.grabchatai.com/api/webhooks/paddle` with the
+   `subscription.*` and `adjustment.*` events, and copy its secret key into `PADDLE_WEBHOOK_SECRET`.
+5. Going live: switch every `PADDLE_*` value to the live account's key, token, secret and price IDs. Sandbox vs
+   production follows the keys (`pdl_live_…`, `live_…`), so there is no separate environment setting.
 
-Pages Paddle's domain review looks for, all linked from the footer: Pricing (`/pricing`), Terms (`/terms`), Privacy (`/privacy`), Refund & Cancellation (`/refund-policy`), Contact (`/contact`).
+How it fits together: `POST /api/checkout` creates a Paddle transaction with `custom_data.clerk_user_id`, the Pro button
+opens it in Paddle's overlay checkout, and Paddle redirects to `/checkout/success`. The webhook copies each subscription onto
+the Clerk user (`privateMetadata.paddle`), and `/api/entitlement` re-reads Paddle at most once a day. A full refund or
+chargeback removes Pro. *Account & billing* cancels or resumes through the API and opens Paddle's customer portal for
+invoices and payment methods.
 
 ## Sign-in (Clerk)
 
@@ -56,8 +62,8 @@ Sign-in and sign-up use [Clerk](https://dashboard.clerk.com) with Google as the 
 Theme: Clerk's card uses the site's CSS variables (`src/components/auth/clerkAppearance.ts`), so it follows light/dark mode.
 
 Flow: Sign in (`/signin` or `/signup`, via Clerk) → Google → back to `/pricing` → **Get Pro Yearly / Monthly** →
-`POST /api/checkout` creates a Paddle transaction tagged with the Clerk user ID → Paddle.js overlay checkout on the
-same page → `/checkout/success`. The webhook (`/api/webhooks/paddle`) grants Pro on the Clerk account. Pro buttons send signed-out visitors to sign in first.
+`POST /api/checkout` creates a Paddle transaction for the signed-in email → Paddle overlay checkout →
+`/checkout/success`. Pro buttons send signed-out visitors to sign in first.
 
 ## Theme
 

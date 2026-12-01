@@ -1,6 +1,6 @@
 /**
  * Illustrative product mock-ups built in HTML/CSS. Replace with real
- * screenshots of the extension once it is ready (Paddle reviewers compare the
+ * screenshots of the extension once it is ready (Paddle's domain reviewers compare the
  * site to the actual product).
  */
 import type { ReactNode } from "react";

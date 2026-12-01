@@ -3,13 +3,12 @@
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui";
 import type { PlanId } from "@/lib/site";
-import { getPaddle } from "@/lib/paddleClient";
+import { loadPaddle, onPaddleEvent } from "@/lib/paddleClient";
 import { signInUrl, useAccount } from "@/lib/useAccount";
 
 /**
  * Pro plan button. Signed out → Clerk sign-in (returns to /pricing).
- * Signed in → creates a Paddle transaction on the server and opens it in the
- * Paddle.js overlay checkout; Paddle redirects to /checkout/success when paid.
+ * Signed in → creates a Paddle transaction and opens it in Paddle's overlay checkout.
  */
 export function CheckoutButton({
   plan,
@@ -24,10 +23,14 @@ export function CheckoutButton({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Load Paddle.js early for signed-in users so the overlay opens instantly.
+  // Load Paddle.js early (also opens a checkout from a ?_ptxn= link), and
+  // re-enable the button when the overlay is closed without paying.
   useEffect(() => {
-    if (status === "authenticated") getPaddle().catch(() => {});
-  }, [status]);
+    void loadPaddle();
+    return onPaddleEvent((event) => {
+      if (event.name === "checkout.closed") setLoading(false);
+    });
+  }, []);
 
   async function start() {
     if (status !== "authenticated") {
@@ -42,25 +45,18 @@ export function CheckoutButton({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan }),
       });
-      const data = (await res.json()) as { transactionId?: string; email?: string; error?: string; code?: string };
+      const data = (await res.json()) as { transactionId?: string; error?: string; code?: string };
       if (res.status === 401) {
         window.location.href = signInUrl("/pricing");
         return;
       }
       if (!res.ok || !data.transactionId) throw new Error(data.error ?? "Unable to start checkout.");
-
-      const paddle = await getPaddle().catch(() => undefined);
-      if (!paddle) throw new Error("Checkout couldn't load. Please disable any ad blocker and try again.");
+      const paddle = await loadPaddle();
+      if (!paddle) throw new Error("Checkout couldn't load. Please disable ad blockers for this site and try again.");
       paddle.Checkout.open({
         transactionId: data.transactionId,
-        ...(data.email ? { customer: { email: data.email } } : {}),
-        settings: {
-          displayMode: "overlay",
-          theme: "light",
-          successUrl: `${window.location.origin}/checkout/success`,
-        },
+        settings: { successUrl: `${window.location.origin}/checkout/success` },
       });
-      setLoading(false);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to start checkout.");
       setLoading(false);

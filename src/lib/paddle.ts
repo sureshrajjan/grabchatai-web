@@ -2,7 +2,7 @@ import "server-only";
 import { Environment, Paddle } from "@paddle/paddle-node-sdk";
 import type { PlanId } from "./site";
 
-export type PaidPlan = Exclude<PlanId, "free">;
+type PaidPlan = Exclude<PlanId, "free">;
 
 /**
  * Sandbox or production, taken from the API key itself (pdl_sdbx_… / pdl_live_…)
@@ -23,7 +23,7 @@ export function getPaddleClient() {
   return client;
 }
 
-/** Map each paid plan to the price ID created in the Paddle dashboard (Catalog → Products → Prices). */
+/** Map each paid plan to the price ID (pri_…) created in the Paddle dashboard. */
 export function getPriceId(plan: PaidPlan): string | undefined {
   const map: Record<PaidPlan, string | undefined> = {
     pro_monthly: process.env.PADDLE_PRICE_ID_MONTHLY,
@@ -32,6 +32,7 @@ export function getPriceId(plan: PaidPlan): string | undefined {
   return map[plan];
 }
 
+/** The plan a Paddle price belongs to. */
 export function planForPrice(priceId: string | undefined): PaidPlan | "unknown" {
   if (priceId && priceId === getPriceId("pro_yearly")) return "pro_yearly";
   if (priceId && priceId === getPriceId("pro_monthly")) return "pro_monthly";
@@ -40,4 +41,9 @@ export function planForPrice(priceId: string | undefined): PaidPlan | "unknown" 
 
 export function isPaidPlan(value: unknown): value is PaidPlan {
   return value === "pro_monthly" || value === "pro_yearly";
+}
+
+/** Paddle API "not found" (also matches Clerk's 404s). */
+export function isNotFound(err: unknown) {
+  return typeof err === "object" && err !== null && (err as { status?: number }).status === 404;
 }

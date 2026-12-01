@@ -81,14 +81,14 @@ export const faqOrganize: QA[] = [
 export const faqBilling: QA[] = [
   {
     q: "Who processes my payment?",
-    a: "Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all orders. Paddle handles payment processing, invoicing, sales tax/VAT and payment-related questions.",
+    a: "Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all orders. Paddle handles payment processing, invoicing, sales tax/VAT, returns and payment-related questions.",
   },
   {
     q: "How do I cancel or manage my subscription?",
     a: (
       <>
         Sign in and go to <Link href="/account" className={a}>Account &amp; billing</Link> to cancel, resume, or see
-        invoices. You can also use the “Manage subscription” link in your receipt email from Paddle, or email{" "}
+        invoices. You can also use the subscription management link in your Paddle receipt, or email{" "}
         <a href={`mailto:${site.supportEmail}`} className={a}>{site.supportEmail}</a>. You keep Pro until the end of
         the period you paid for.
       </>

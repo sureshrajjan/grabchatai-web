@@ -42,7 +42,8 @@ export default function PrivacyPage() {
       </p>
       <h3>Purchases</h3>
       <p>
-        Paddle.com collects your name, email, billing address and payment details under its own privacy policy. It
+        Paddle collects your name, email, billing address and payment details under its own{" "}
+        <a href="https://www.paddle.com/legal/privacy">privacy policy</a>. It
         shares with us your email, name, country, plan, transaction/subscription IDs and payment status so we can
         activate and manage your license.
       </p>
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
       <h2>4. How we use information</h2>
       <ul>
         <li>to provide and activate your Pro license;</li>
-        <li>to process payments, refunds and cancellations through Paddle.com;</li>
+        <li>to process payments, refunds and cancellations through Paddle;</li>
         <li>to answer support requests and send transactional emails (receipts, renewal notices, service notices);</li>
         <li>to secure the Service, prevent fraud and meet legal, tax and accounting obligations;</li>
         <li>to understand aggregate website usage and improve the Service.</li>

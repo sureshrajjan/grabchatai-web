@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
 import { getPaddleClient, getPriceId, isPaidPlan } from "@/lib/paddle";
+import { currentUser } from "@clerk/nextjs/server";
 import { getEntitlement } from "@/lib/entitlement";
 
 /**
- * Creates a Paddle transaction for the selected plan and returns its ID, which the
- * browser opens in the Paddle.js overlay checkout. Requires a signed-in Clerk user;
- * their Clerk ID goes into the transaction's custom data (set here on the server, so
- * it can't be tampered with) and is copied by Paddle onto the resulting subscription.
+ * Creates a Paddle transaction for the selected plan and returns its ID; the
+ * browser opens it in Paddle's overlay checkout (Paddle.js). Requires a signed-in
+ * Clerk user, whose email and name are attached as the Paddle customer, and whose
+ * Clerk ID goes into custom_data so the webhook can link the subscription.
  */
 export async function POST(request: NextRequest) {
   const clerkUser = await currentUser();
@@ -49,12 +49,27 @@ export async function POST(request: NextRequest) {
     console.error("[checkout] Entitlement check failed; continuing to checkout", err);
   }
 
+  const name = clerkUser.fullName || clerkUser.firstName || email.split("@")[0];
+
   try {
-    const transaction = await getPaddleClient().transactions.create({
+    const paddle = getPaddleClient();
+    // Reuse the Paddle customer for this email (Paddle allows one per email), or create it.
+    let customerId: string | undefined;
+    for await (const c of paddle.customers.list({ email: [email] })) {
+      if (c.email.toLowerCase() === email.toLowerCase()) {
+        customerId = c.id;
+        break;
+      }
+    }
+    customerId ??= (await paddle.customers.create({ email, name })).id;
+
+    const transaction = await paddle.transactions.create({
       items: [{ priceId, quantity: 1 }],
-      customData: { clerk_user_id: clerkUser.id, plan: body.plan },
+      customerId,
+      // Copied onto the subscription Paddle creates from this transaction.
+      customData: { plan: body.plan, clerk_user_id: clerkUser.id, email },
     });
-    return NextResponse.json({ transactionId: transaction.id, email });
+    return NextResponse.json({ transactionId: transaction.id });
   } catch (err) {
     console.error("[checkout] Failed to create Paddle transaction", err);
     return NextResponse.json(
