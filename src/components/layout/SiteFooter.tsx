@@ -75,7 +75,7 @@ export function SiteFooter() {
 
         <div className="mt-12 space-y-3 border-t border-white/10 pt-6 text-xs leading-5 text-neutral-500">
           <p>
-            Payments are processed by <span className="text-neutral-300">Dodo Payments</span>, our authorized reseller
+            Payments are processed by <span className="text-neutral-300">Paddle.com</span>, our authorized reseller
             and Merchant of Record, which handles billing, taxes and invoicing for all purchases.
           </p>
           <p>

@@ -1,11 +1,11 @@
 # GrabChatAI website
 
-Marketing site + Dodo Payments checkout for the GrabChatAI Chrome extension. Next.js 16 (App Router), React 19, Tailwind CSS 4.
+Marketing site + Paddle checkout for the GrabChatAI Chrome extension. Next.js 16 (App Router), React 19, Tailwind CSS 4.
 
 ## Local development
 
 ```bash
-cp .env.example .env.local   # fill in Dodo test keys + product IDs
+cp .env.example .env.local   # fill in Paddle sandbox keys + price IDs
 npm install
 npm run dev
 ```
@@ -25,14 +25,27 @@ Pages: `/`, `/pricing`, `/faq`, `/docs`, `/docs/[slug]`, `/features/[slug]` (Cha
 `/tools/markdown-to-pdf`, `/tools/markdown-to-word`, `/about`, `/contact`, `/terms`, `/privacy`, `/privacy/extension`,
 `/refund-policy`, `/checkout/success`.
 
-## Dodo Payments setup
+## Paddle setup
 
-1. Create 2 subscription products in the Dodo dashboard (test mode first): Pro Monthly and Pro Yearly. Use the same prices as `site.ts`.
-2. Put the product IDs and API key in the env vars (see `.env.example`).
-3. Add the webhook endpoint `https://grabchatai.com/api/webhooks/dodo` and copy the signing secret to `DODO_PAYMENTS_WEBHOOK_KEY`.
-4. When approved for live, switch to the `dodo_live_` key, live product IDs and `DODO_PAYMENTS_ENVIRONMENT=live_mode`.
+Paddle is the Merchant of Record. Start in a sandbox account (sandbox-vendors.paddle.com), then repeat in the live account.
 
-Pages Dodo's verification team looks for, all linked from the footer: Pricing (`/pricing`), Terms (`/terms`), Privacy (`/privacy`), Refund & Cancellation (`/refund-policy`), Contact (`/contact`).
+1. **Catalog → Products**: create one product "GrabChatAI Pro" with two recurring prices, monthly and yearly, matching `site.ts`.
+   Put the `pri_…` IDs in `PADDLE_PRICE_ID_MONTHLY` / `PADDLE_PRICE_ID_YEARLY`.
+2. **Developer tools → Authentication**: create an API key (`PADDLE_API_KEY`, needs read/write on customers, transactions,
+   subscriptions, customer portal sessions) and a client-side token (`NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`).
+3. **Checkout → Checkout settings**: set the *default payment link* to `https://www.grabchatai.com/pricing`. Paddle needs it to
+   create transactions; the pricing page loads Paddle.js, which opens any `?_ptxn=` link. Approve the domain under
+   *Checkout → Website approval* (Paddle reviews the pricing, terms, privacy and refund pages, all linked from the footer).
+4. **Developer tools → Notifications**: add a destination `https://www.grabchatai.com/api/webhooks/paddle` with the
+   `subscription.*` and `adjustment.*` events, and copy its secret key into `PADDLE_WEBHOOK_SECRET`.
+5. Going live: switch every `PADDLE_*` value to the live account's key, token, secret and price IDs, and set both
+   environment variables to `production`.
+
+How it fits together: `POST /api/checkout` creates a Paddle transaction with `custom_data.clerk_user_id`, the Pro button
+opens it in Paddle's overlay checkout, and Paddle redirects to `/checkout/success`. The webhook copies each subscription onto
+the Clerk user (`privateMetadata.paddle`), and `/api/entitlement` re-reads Paddle at most once a day. A full refund or
+chargeback removes Pro. *Account & billing* cancels or resumes through the API and opens Paddle's customer portal for
+invoices and payment methods.
 
 ## Sign-in (Clerk)
 
@@ -49,7 +62,7 @@ Sign-in and sign-up use [Clerk](https://dashboard.clerk.com) with Google as the 
 Theme: Clerk's card uses the site's CSS variables (`src/components/auth/clerkAppearance.ts`), so it follows light/dark mode.
 
 Flow: Sign in (`/signin` or `/signup`, via Clerk) → Google → back to `/pricing` → **Get Pro Yearly / Monthly** →
-`POST /api/checkout` creates a Dodo subscription checkout for the signed-in email → Dodo payment page →
+`POST /api/checkout` creates a Paddle transaction for the signed-in email → Paddle overlay checkout →
 `/checkout/success`. Pro buttons send signed-out visitors to sign in first.
 
 ## Theme

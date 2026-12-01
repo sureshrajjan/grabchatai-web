@@ -69,7 +69,7 @@ function layout(paragraphs: string[], cta?: { label: string; href: string }) {
 <div style="max-width:560px;margin:0 auto;padding:32px 24px">
 <p style="margin:0 0 24px;font-size:20px;font-weight:700">${escapeHtml(site.name)}</p>
 ${body}${button}
-<p style="margin:32px 0 0;font-size:13px;color:#64748b;line-height:1.6">Questions? Reply to this email or write to <a href="mailto:${site.supportEmail}" style="color:#f45a2d">${site.supportEmail}</a>.<br>Payments are processed by Dodo Payments, our Merchant of Record.</p>
+<p style="margin:32px 0 0;font-size:13px;color:#64748b;line-height:1.6">Questions? Reply to this email or write to <a href="mailto:${site.supportEmail}" style="color:#f45a2d">${site.supportEmail}</a>.<br>Payments are processed by Paddle.com, our Merchant of Record.</p>
 </div></body></html>`;
 }
 
@@ -100,7 +100,7 @@ export const emails = {
         greeting(c),
         `Thanks for upgrading — your <strong>${escapeHtml(planName)}</strong> subscription is now active.`,
         `Pro is linked to your account <strong>${escapeHtml(c.email)}</strong>. Stay signed in to ${escapeHtml(site.domain)} in Chrome and the ${escapeHtml(site.name)} extension turns on Pro automatically. If it still shows Free, click your profile picture in the extension and choose <strong>Sign in</strong> or <strong>Check now</strong>.`,
-        ...(next ? [`Your next billing date is ${next}. Dodo Payments sends your receipt separately.`] : []),
+        ...(next ? [`Your next billing date is ${next}. Paddle sends your receipt separately.`] : []),
       ],
       { label: "Read the getting-started guide", href: `${site.url}/docs/getting-started` },
     );

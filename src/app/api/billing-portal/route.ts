@@ -1,9 +1,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { getPortalLink } from "@/lib/entitlement";
-import { site } from "@/lib/site";
 
 /**
- * POST /api/billing-portal — a one-time Dodo Payments customer-portal link for the
+ * POST /api/billing-portal — a Paddle customer-portal link for the
  * signed-in user (invoices, payment method, billing details).
  *
  * 200 → { url } · 401 → not signed in · 404 → no purchases on this account
@@ -18,7 +17,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const url = await getPortalLink(userId, `${site.url}/account`);
+    const url = await getPortalLink(userId);
     if (!url) {
       return Response.json(
         { error: "No purchases found on this account.", code: "no_customer" },

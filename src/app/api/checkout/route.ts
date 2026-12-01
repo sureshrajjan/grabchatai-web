@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getDodoClient, getProductId, isPaidPlan } from "@/lib/dodo";
+import { getPaddleClient, getPriceId, isPaidPlan } from "@/lib/paddle";
 import { currentUser } from "@clerk/nextjs/server";
 import { getEntitlement } from "@/lib/entitlement";
-import { site } from "@/lib/site";
 
 /**
- * Creates a Dodo Payments subscription checkout session for the selected plan
- * and returns the hosted checkout URL. Requires a signed-in Clerk user, whose
- * email and name are attached as the Dodo customer.
+ * Creates a Paddle transaction for the selected plan and returns its ID; the
+ * browser opens it in Paddle's overlay checkout (Paddle.js). Requires a signed-in
+ * Clerk user, whose email and name are attached as the Paddle customer, and whose
+ * Clerk ID goes into custom_data so the webhook can link the subscription.
  */
 export async function POST(request: NextRequest) {
   const clerkUser = await currentUser();
@@ -27,9 +27,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unknown plan." }, { status: 400 });
   }
 
-  const productId = getProductId(body.plan);
-  if (!productId || !process.env.DODO_PAYMENTS_API_KEY) {
-    console.error(`[checkout] Missing Dodo configuration for plan "${body.plan}"`);
+  const priceId = getPriceId(body.plan);
+  if (!priceId || !process.env.PADDLE_API_KEY) {
+    console.error(`[checkout] Missing Paddle configuration for plan "${body.plan}"`);
     return NextResponse.json(
       { error: "Checkout is not available yet. Please try again later." },
       { status: 503 },
@@ -50,20 +50,28 @@ export async function POST(request: NextRequest) {
   }
 
   const name = clerkUser.fullName || clerkUser.firstName || email.split("@")[0];
-  const returnUrl = process.env.DODO_PAYMENTS_RETURN_URL ?? `${site.url}/checkout/success`;
 
   try {
-    const session = await getDodoClient().checkoutSessions.create({
-      product_cart: [{ product_id: productId, quantity: 1 }],
-      customer: { email, name },
-      return_url: returnUrl,
-      metadata: { plan: body.plan, clerk_user_id: clerkUser.id, email },
-    });
+    const paddle = getPaddleClient();
+    // Reuse the Paddle customer for this email (Paddle allows one per email), or create it.
+    let customerId: string | undefined;
+    for await (const c of paddle.customers.list({ email: [email] })) {
+      if (c.email.toLowerCase() === email.toLowerCase()) {
+        customerId = c.id;
+        break;
+      }
+    }
+    customerId ??= (await paddle.customers.create({ email, name })).id;
 
-    if (!session.checkout_url) throw new Error("No checkout_url returned");
-    return NextResponse.json({ checkoutUrl: session.checkout_url });
+    const transaction = await paddle.transactions.create({
+      items: [{ priceId, quantity: 1 }],
+      customerId,
+      // Copied onto the subscription Paddle creates from this transaction.
+      customData: { plan: body.plan, clerk_user_id: clerkUser.id, email },
+    });
+    return NextResponse.json({ transactionId: transaction.id });
   } catch (err) {
-    console.error("[checkout] Failed to create Dodo checkout session", err);
+    console.error("[checkout] Failed to create Paddle transaction", err);
     return NextResponse.json(
       { error: "We couldn't start checkout. Please try again or contact support." },
       { status: 502 },
