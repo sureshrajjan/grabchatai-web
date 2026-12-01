@@ -36,15 +36,15 @@ export default function RefundPolicyPage() {
 
       <h2>3. How to request a refund</h2>
       <p>
-        Email {mail} from the address used at checkout and include your order number from the Dodo Payments receipt. We
-        reply within 2 business days. Approved refunds are issued by our Merchant of Record, <strong>Dodo Payments</strong>,
+        Email {mail} from the address used at checkout and include your order number from the Paddle receipt. We
+        reply within 2 business days. Approved refunds are issued by our Merchant of Record, <strong>Paddle.com</strong>,
         to your original payment method and usually appear within 5–10 business days. Your account then returns to the
         free plan; locally stored data is not affected.
       </p>
 
       <h2>4. How to cancel</h2>
       <ul>
-        <li>Click “Manage subscription” in your Dodo Payments receipt email, or</li>
+        <li>Use the “Manage subscription” link in your Paddle receipt email, or</li>
         <li>email {mail} and we will cancel it for you.</li>
       </ul>
       <p>

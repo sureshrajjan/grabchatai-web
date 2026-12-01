@@ -43,7 +43,7 @@ export default function ContactPage() {
             {site.legal.address}
           </p>
           <p className="mt-4">
-            Payments are processed by Dodo Payments, our Merchant of Record. For billing questions please include your order
+            Payments are processed by Paddle.com, our Merchant of Record. For billing questions please include your order
             number. See the <Link href="/refund-policy" className="text-brand-600 hover:underline">Refund Policy</Link> and{" "}
             <Link href="/docs/account-and-billing" className="text-brand-600 hover:underline">billing guide</Link>.
           </p>

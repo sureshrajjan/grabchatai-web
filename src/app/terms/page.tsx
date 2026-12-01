@@ -49,12 +49,12 @@ export default function TermsPage() {
       </p>
       <p>
         <strong>
-          Our order process is conducted by our online reseller Dodo Payments. Dodo Payments is the Merchant of Record
-          for all our orders.
+          Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for
+          all our orders.
         </strong>{" "}
-        Dodo Payments processes payments, issues invoices, collects and remits applicable taxes and handles
-        payment-related customer service. By purchasing you also accept Dodo Payments&apos; buyer terms presented at
-        checkout.
+        Paddle provides all customer service inquiries and handles returns. Paddle processes payments, issues invoices
+        and collects and remits applicable taxes. By purchasing you also accept Paddle&apos;s{" "}
+        <a href="https://www.paddle.com/legal/checkout-buyer-terms">buyer terms</a> presented at checkout.
       </p>
       <ul>
         <li>Prices are in USD; applicable taxes (VAT, GST, sales tax) are calculated at checkout.</li>

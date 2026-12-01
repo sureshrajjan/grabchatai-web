@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <ul>
         <li>We never read, upload or store the content of your AI conversations.</li>
         <li>We never sell personal data.</li>
-        <li>Payments are handled by Dodo Payments, our Merchant of Record; we never see your full card details.</li>
+        <li>Payments are handled by Paddle.com, our Merchant of Record; we never see your full card details.</li>
       </ul>
 
       <h2>3. Information we collect</h2>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
       </p>
       <h3>Purchases</h3>
       <p>
-        Dodo Payments collects your name, email, billing address and payment details under its own privacy policy. It
+        Paddle.com collects your name, email, billing address and payment details under its own privacy policy. It
         shares with us your email, name, country, plan, transaction/subscription IDs and payment status so we can
         activate and manage your license.
       </p>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
       <h2>4. How we use information</h2>
       <ul>
         <li>to provide and activate your Pro license;</li>
-        <li>to process payments, refunds and cancellations through Dodo Payments;</li>
+        <li>to process payments, refunds and cancellations through Paddle.com;</li>
         <li>to answer support requests and send transactional emails (receipts, renewal notices, service notices);</li>
         <li>to secure the Service, prevent fraud and meet legal, tax and accounting obligations;</li>
         <li>to understand aggregate website usage and improve the Service.</li>
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
 
       <h2>6. Sharing</h2>
       <ul>
-        <li><strong>Dodo Payments</strong> — Merchant of Record for payments, invoicing and tax;</li>
+        <li><strong>Paddle.com</strong> — Merchant of Record for payments, invoicing and tax;</li>
         <li><strong>Hosting</strong> — Vercel, which hosts this website and our license API;</li>
         <li><strong>Email providers</strong> — for transactional and support email.</li>
       </ul>

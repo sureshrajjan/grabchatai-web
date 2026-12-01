@@ -41,7 +41,7 @@ export const exportFormats = ["PDF", "Word", "Markdown", "TXT", "JSON", "Image"]
 
 export type PlanId = "free" | "pro_monthly" | "pro_yearly";
 
-// TODO: keep prices identical to the products created in the Dodo dashboard.
+// TODO: keep prices identical to the products created in the Paddle dashboard.
 export const plans = {
   free: {
     name: "Free",

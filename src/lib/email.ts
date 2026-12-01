@@ -69,7 +69,7 @@ function layout(paragraphs: string[], cta?: { label: string; href: string }) {
 <div style="max-width:560px;margin:0 auto;padding:32px 24px">
 <p style="margin:0 0 24px;font-size:20px;font-weight:700">${escapeHtml(site.name)}</p>
 ${body}${button}
-<p style="margin:32px 0 0;font-size:13px;color:#64748b;line-height:1.6">Questions? Reply to this email or write to <a href="mailto:${site.supportEmail}" style="color:#f45a2d">${site.supportEmail}</a>.<br>Payments are processed by Dodo Payments, our Merchant of Record.</p>
+<p style="margin:32px 0 0;font-size:13px;color:#64748b;line-height:1.6">Questions? Reply to this email or write to <a href="mailto:${site.supportEmail}" style="color:#f45a2d">${site.supportEmail}</a>.<br>Payments are processed by Paddle.com, our Merchant of Record.</p>
 </div></body></html>`;
 }
 
@@ -100,7 +100,7 @@ export const emails = {
         greeting(c),
         `Thanks for upgrading — your <strong>${escapeHtml(planName)}</strong> subscription is now active.`,
         `To unlock Pro, open the ${escapeHtml(site.name)} extension → <strong>Settings → Account</strong> and sign in with <strong>${escapeHtml(c.email)}</strong>.`,
-        ...(next ? [`Your next billing date is ${next}. Dodo Payments sends your receipt separately.`] : []),
+        ...(next ? [`Your next billing date is ${next}. Paddle sends your receipt separately.`] : []),
       ],
       { label: "Read the getting-started guide", href: `${site.url}/docs/getting-started` },
     );
@@ -117,8 +117,8 @@ export const emails = {
   paymentProblem(c: Customer) {
     return build(c.email, `Action needed: payment for ${site.name} Pro failed`, [
       greeting(c),
-      `We couldn't process the latest payment for your ${escapeHtml(site.name)} Pro subscription, so it's on hold.`,
-      `Please update your payment method using the link in your Dodo Payments receipt email, or reply to this email and we'll help.`,
+      `We couldn't process the latest payment for your ${escapeHtml(site.name)} Pro subscription, so it's past due.`,
+      `Please update your payment method using the link in the email from Paddle, or reply to this email and we'll help.`,
     ]);
   },
 };

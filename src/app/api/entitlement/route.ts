@@ -6,8 +6,8 @@ import { getEntitlement } from "@/lib/entitlement";
  *
  * Called by the website and by the Chrome extension. The extension sends its
  * Clerk session token as `Authorization: Bearer <token>`; Clerk's middleware
- * (src/proxy.ts) verifies it. `?refresh=1` re-reads Dodo now (e.g. right after
- * checkout); otherwise Dodo is re-read at most once a day.
+ * (src/proxy.ts) verifies it. `?refresh=1` re-reads Paddle now (e.g. right after
+ * checkout); otherwise Paddle is re-read at most once a day.
  *
  * 200 → { pro, plan, until, cancelled, checkedAt }
  * 401 → not signed in

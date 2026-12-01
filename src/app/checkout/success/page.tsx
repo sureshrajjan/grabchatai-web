@@ -11,7 +11,7 @@ export default function CheckoutSuccessPage() {
       <Icon.CheckCircle className="mx-auto h-14 w-14 text-emerald-500" />
       <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-900">Welcome to Pro!</h1>
       <p className="mx-auto mt-4 max-w-lg leading-7 text-slate-600">
-        Dodo Payments is confirming your payment. You’ll get a receipt by email in a few minutes. Open the {site.name}{" "}
+        Paddle is confirming your payment. You’ll get a receipt by email in a few minutes. Open the {site.name}{" "}
         extension → <strong>Settings → Account</strong> and sign in with the same email to activate Pro.
       </p>
       <p className="mt-4 text-sm text-slate-500">

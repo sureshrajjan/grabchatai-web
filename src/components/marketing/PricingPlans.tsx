@@ -70,7 +70,7 @@ export function PricingPlans() {
 
       <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-5 text-slate-500">
         Prices in USD. Taxes are calculated at checkout. Subscriptions renew automatically until cancelled. Payments are
-        processed by Dodo Payments, our Merchant of Record. By upgrading you agree to our{" "}
+        processed by Paddle.com, our Merchant of Record. By upgrading you agree to our{" "}
         <Link href="/terms" className="underline hover:text-slate-700">Terms of Service</Link> and{" "}
         <Link href="/refund-policy" className="underline hover:text-slate-700">Refund Policy</Link>.
       </p>

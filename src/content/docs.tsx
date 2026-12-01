@@ -215,7 +215,7 @@ export const docs: Doc[] = [
         </p>
         <h2>Manage or cancel</h2>
         <p>
-          Use the “Manage subscription” link in your Dodo Payments receipt, or contact support. See the{" "}
+          Use the “Manage subscription” link in your Paddle receipt email, or contact support. See the{" "}
           <Link href="/refund-policy">Refund Policy</Link>.
         </p>
       </>

@@ -81,13 +81,13 @@ export const faqOrganize: QA[] = [
 export const faqBilling: QA[] = [
   {
     q: "Who processes my payment?",
-    a: "Our order process is conducted by our online reseller Dodo Payments, the Merchant of Record for all orders. Dodo Payments handles payment processing, invoicing, sales tax/VAT and payment-related questions.",
+    a: "Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all orders. Paddle handles payment processing, invoicing, sales tax/VAT and payment-related questions.",
   },
   {
     q: "How do I cancel or manage my subscription?",
     a: (
       <>
-        Use the “Manage subscription” link in your receipt email from Dodo Payments, or email{" "}
+        Use the “Manage subscription” link in your receipt email from Paddle, or email{" "}
         <a href={`mailto:${site.supportEmail}`} className={a}>{site.supportEmail}</a>. You keep Pro until the end of
         the period you paid for.
       </>
