@@ -199,19 +199,33 @@ export function PageHero({
   title,
   intro,
   children,
+  compact = false,
 }: {
   badge?: ReactNode;
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
+  /** Tighter spacing so content below (e.g. pricing cards) shows above the fold. */
+  compact?: boolean;
 }) {
   return (
-    <div className="bg-grid relative border-b border-slate-100">
+    <div className={cx("bg-grid relative", !compact && "border-b border-slate-100")}>
       <div className="absolute inset-0 bg-gradient-to-b from-surface/30 to-surface" />
-      <Container className="relative py-16 text-center sm:py-20">
-        {badge && <div className="mb-5 flex justify-center">{badge}</div>}
-        <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{title}</h1>
-        {intro && <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">{intro}</p>}
+      <Container className={cx("relative text-center", compact ? "pb-4 pt-10 sm:pt-12" : "py-16 sm:py-20")}>
+        {badge && <div className={cx("flex justify-center", compact ? "mb-4" : "mb-5")}>{badge}</div>}
+        <h1
+          className={cx(
+            "mx-auto font-bold tracking-tight text-slate-900",
+            compact ? "max-w-4xl text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-tight" : "max-w-3xl text-4xl sm:text-5xl",
+          )}
+        >
+          {title}
+        </h1>
+        {intro && (
+          <p className={cx("mx-auto max-w-2xl text-slate-600", compact ? "mt-3 text-base leading-7 sm:text-lg" : "mt-5 text-lg leading-8")}>
+            {intro}
+          </p>
+        )}
         {children && <div className="mt-8">{children}</div>}
       </Container>
     </div>

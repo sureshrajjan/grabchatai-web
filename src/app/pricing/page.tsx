@@ -26,11 +26,12 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
+        compact
         badge={<Pill>Pricing</Pill>}
         title="Upgrade to Pro, save hours every week"
         intro="Start free with unlimited Markdown export. Go Pro for unlimited PDF, Word, Notion sync and bulk export."
       />
-      <Container className="py-16">
+      <Container className="pb-16 pt-6 sm:pt-8">
         <PricingPlans />
 
         <div className="mt-20 overflow-x-auto rounded-2xl border border-slate-200">
