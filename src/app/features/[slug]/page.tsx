@@ -19,7 +19,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/features/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const copy = platformCopy[slug];
-  return copy ? { title: copy.metaTitle, description: copy.intro } : {};
+  return copy
+    ? { title: copy.metaTitle, description: copy.intro, alternates: { canonical: `/features/${slug}` } }
+    : {};
 }
 
 const whyIcons = [Icon.FileText, Icon.Check, Icon.Infinity, Icon.Sparkles];

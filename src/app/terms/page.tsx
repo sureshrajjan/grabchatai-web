@@ -4,6 +4,7 @@ import { LegalDoc } from "@/components/layout/LegalDoc";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service",
   description: `The terms that govern your use of ${site.name} and any purchase of ${site.name} Pro.`,
 };

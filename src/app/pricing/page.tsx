@@ -4,6 +4,7 @@ import { PricingPlans } from "@/components/marketing/PricingPlans";
 import { faqBilling } from "@/content/faq";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/pricing" },
   title: "Pricing — Free and Pro Plans",
   description: "GrabChatAI pricing: a free plan with unlimited Markdown export, and Pro for unlimited PDF, Word, Notion sync and bulk export.",
 };

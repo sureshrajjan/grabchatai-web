@@ -5,6 +5,7 @@ import { CtaBanner } from "@/components/marketing/CtaBanner";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description: `Why we built ${site.name}.`,
 };

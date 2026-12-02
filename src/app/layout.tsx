@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { themeScript } from "@/components/layout/ThemeToggle";
 import { ClerkProvider } from "@clerk/nextjs";
 import { clerkAppearance } from "@/components/auth/clerkAppearance";
+import { JsonLd, siteJsonLd } from "@/components/seo/JsonLd";
 
 const GTM_ID = "GTM-K8GNCNCQ";
 
@@ -39,9 +40,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} — Export & organize your AI chats`,
     description: site.description,
-    url: site.url,
     siteName: site.name,
     type: "website",
+    locale: "en_US",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
 };
@@ -69,6 +75,7 @@ gtag('js', new Date());`}
         </Script>
       </head>
       <body className="flex min-h-full flex-col">
+        <JsonLd data={siteJsonLd} />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}

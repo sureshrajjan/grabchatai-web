@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: `Contact ${site.name} for support, billing, refunds and privacy requests.`,
 };

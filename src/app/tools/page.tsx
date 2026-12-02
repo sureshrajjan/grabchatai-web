@@ -6,6 +6,7 @@ import { CtaBanner } from "@/components/marketing/CtaBanner";
 import { tools } from "@/lib/tools";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tools" },
   title: "Free Online Tools",
   description: "Free browser-based tools from GrabChatAI: convert Markdown to PDF and Markdown to Word.",
 };

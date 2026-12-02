@@ -4,6 +4,7 @@ import { LegalDoc } from "@/components/layout/LegalDoc";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy/extension" },
   title: "Extension Privacy Policy",
   description: `What data the ${site.name} Chrome extension accesses, where it is stored and how it is used.`,
 };

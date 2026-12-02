@@ -14,7 +14,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/docs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doc = getDoc(slug);
-  return doc ? { title: `${doc.title} — Docs`, description: doc.summary } : {};
+  return doc
+    ? { title: `${doc.title} — Docs`, description: doc.summary, alternates: { canonical: `/docs/${slug}` } }
+    : {};
 }
 
 export default async function DocPage({ params }: PageProps<"/docs/[slug]">) {

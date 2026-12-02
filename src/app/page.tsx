@@ -15,6 +15,12 @@ import {
   SelectMock,
 } from "@/components/mocks";
 import { faqHome } from "@/content/faq";
+import type { Metadata } from "next";
+import { JsonLd, softwareJsonLd } from "@/components/seo/JsonLd";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const features = [
   {
@@ -63,6 +69,7 @@ const benefits = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={softwareJsonLd} />
       {/* Hero */}
       <section className="bg-grid relative">
         <div className="absolute inset-0 bg-gradient-to-b from-surface/40 via-surface/80 to-surface" />

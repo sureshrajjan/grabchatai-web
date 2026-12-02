@@ -3,6 +3,7 @@ import { ToolPage } from "@/components/tools/ToolPage";
 import { MarkdownConverter } from "@/components/tools/MarkdownConverter";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tools/markdown-to-pdf" },
   title: "Markdown to PDF Converter — Free Online",
   description: "Convert Markdown (.md) to a clean PDF online for free. Tables, code blocks and lists stay readable. Runs in your browser.",
 };

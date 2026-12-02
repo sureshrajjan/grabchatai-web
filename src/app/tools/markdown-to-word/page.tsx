@@ -3,6 +3,7 @@ import { ToolPage } from "@/components/tools/ToolPage";
 import { MarkdownConverter } from "@/components/tools/MarkdownConverter";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tools/markdown-to-word" },
   title: "Markdown to Word Converter — Free Online",
   description: "Convert Markdown (.md) to an editable Word document online for free. Keeps headings, lists, tables and code. Runs in your browser.",
 };

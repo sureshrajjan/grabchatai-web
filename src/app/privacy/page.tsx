@@ -4,6 +4,7 @@ import { LegalDoc } from "@/components/layout/LegalDoc";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: `How ${site.name} collects, uses and protects personal information on ${site.domain} and when you buy Pro.`,
 };

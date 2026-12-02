@@ -5,6 +5,7 @@ import { faqBilling, faqExport, faqGeneral, faqOrganize } from "@/content/faq";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "FAQ",
   description: "Answers to common questions about GrabChatAI: supported platforms, export formats, privacy, Notion sync and billing.",
 };

@@ -20,9 +20,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...platforms.map((p) => `/features/${p.slug}`),
     ...tools.map((t) => `/tools/${t.slug}`),
   ];
+  const priority = (path: string) => {
+    if (path === "") return 1;
+    if (path === "/pricing" || path.startsWith("/features/") || path.startsWith("/tools")) return 0.8;
+    if (path.startsWith("/docs") || path === "/faq") return 0.6;
+    return 0.3;
+  };
   return paths.map((path) => ({
-    url: `${site.url}${path}`,
+    url: `${site.url}${path || "/"}`,
     changeFrequency: path === "" || path === "/pricing" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : 0.6,
+    priority: priority(path),
   }));
 }

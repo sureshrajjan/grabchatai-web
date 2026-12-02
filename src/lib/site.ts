@@ -5,7 +5,7 @@
 export const site = {
   name: "GrabChatAI",
   domain: "grabchatai.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://grabchatai.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.grabchatai.com").replace(/\/$/, ""),
   description:
     "Export, organize and reuse your AI chats. Save ChatGPT, Gemini, Claude and Grok conversations as PDF, Word, Markdown, TXT or JSON, sync to Notion, and keep them in folders with full-text search.",
 

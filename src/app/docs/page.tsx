@@ -4,6 +4,7 @@ import { DocsShell } from "@/components/layout/DocsShell";
 import { docGroups, docs } from "@/content/docs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/docs" },
   title: "Documentation — User Guide",
   description: "Learn how to export, organize and reuse your AI chats with GrabChatAI.",
 };

@@ -4,6 +4,7 @@ import { LegalDoc } from "@/components/layout/LegalDoc";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/refund-policy" },
   title: "Refund Policy",
   description: `How to cancel ${site.name} Pro and request a refund.`,
 };
