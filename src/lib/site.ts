@@ -9,8 +9,7 @@ export const site = {
   description:
     "Export, organize and reuse your AI chats. Save ChatGPT, Gemini, Claude and Grok conversations as PDF, Word, Markdown, TXT or JSON, sync to Notion, and keep them in folders with full-text search.",
 
-  // TODO: replace with your Chrome Web Store listing URL once published.
-  chromeStoreUrl: "https://chromewebstore.google.com/",
+  chromeStoreUrl: "https://chromewebstore.google.com/detail/grabchat-ai-%E2%80%93-save-organi/gfcmkofipkccbfopckllgcbmhjpnkbdl",
 
   supportEmail: "support@grabchatai.com",
   privacyEmail: "privacy@grabchatai.com",
