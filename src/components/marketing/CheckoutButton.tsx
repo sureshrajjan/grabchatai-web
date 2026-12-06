@@ -9,14 +9,20 @@ import { signInUrl, useAccount } from "@/lib/useAccount";
 /**
  * Pro plan button. Signed out → Clerk sign-in (returns to /pricing).
  * Signed in → creates a Paddle transaction and opens it in Paddle's overlay checkout.
+ * When the plan has a free trial (`trialDays`), the button offers it and states what
+ * is charged after it (`renewsAt`, e.g. "$4.99/month").
  */
 export function CheckoutButton({
   plan,
   label,
+  renewsAt,
+  trialDays,
   variant = "primary",
 }: {
   plan: Exclude<PlanId, "free">;
   label: string;
+  renewsAt: string;
+  trialDays?: number;
   variant?: "primary" | "dark";
 }) {
   const { status } = useAccount();
@@ -55,7 +61,11 @@ export function CheckoutButton({
       if (!paddle) throw new Error("Checkout couldn't load. Please disable ad blockers for this site and try again.");
       paddle.Checkout.open({
         transactionId: data.transactionId,
-        settings: { successUrl: `${window.location.origin}/checkout/success` },
+        settings: {
+          successUrl: `${window.location.origin}/checkout/success`,
+          // Match the site's light/dark toggle so Paddle uses the matching dashboard styling.
+          theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+        },
       });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to start checkout.");
@@ -66,8 +76,12 @@ export function CheckoutButton({
   const text = loading
     ? "Opening checkout…"
     : status === "unauthenticated"
-      ? "Sign in to upgrade"
-      : label;
+      ? trialDays
+        ? "Sign in to start free trial"
+        : "Sign in to upgrade"
+      : trialDays
+        ? `Start ${trialDays}-day free trial`
+        : label;
 
   return (
     <div>
@@ -85,6 +99,11 @@ export function CheckoutButton({
         )}
         {text}
       </button>
+      {trialDays && (
+        <p className="mt-2 text-center text-xs text-slate-500">
+          Free for {trialDays} days, then {renewsAt}. Cancel anytime before the trial ends and you won&apos;t be charged.
+        </p>
+      )}
       {error && (
         <p className="mt-2 text-center text-xs text-red-600" role="alert">
           {error}

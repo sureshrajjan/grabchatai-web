@@ -9,7 +9,7 @@ import { getEntitlement } from "@/lib/entitlement";
  * (src/proxy.ts) verifies it. `?refresh=1` re-reads Paddle now (e.g. right after
  * checkout); otherwise Paddle is re-read at most once a day.
  *
- * 200 → { pro, plan, until, cancelled, checkedAt }
+ * 200 → { pro, plan, until, cancelled, trialing, checkedAt }
  * 401 → not signed in
  */
 export async function GET(request: Request) {

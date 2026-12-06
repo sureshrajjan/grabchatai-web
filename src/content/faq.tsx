@@ -84,6 +84,10 @@ export const faqBilling: QA[] = [
     a: "Our order process is conducted by our online reseller Paddle.com, the Merchant of Record for all orders. Paddle handles payment processing, invoicing, sales tax/VAT, returns and payment-related questions.",
   },
   {
+    q: "Is there a free trial?",
+    a: `Yes. Your first Pro subscription starts with a ${site.trial.days}-day free trial. You add a payment method at checkout but nothing is charged during the trial. When it ends, Paddle charges your plan price and the subscription renews automatically. Cancel from Account & billing before the trial ends and you won't be charged.`,
+  },
+  {
     q: "How do I cancel or manage my subscription?",
     a: (
       <>

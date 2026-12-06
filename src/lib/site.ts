@@ -25,6 +25,15 @@ export const site = {
   legalLastUpdated: "November 27, 2026",
   copyrightYear: 2026,
   refundWindowDays: 7,
+
+  /**
+   * Free trial on every customer's first subscription. The length itself is set on
+   * the trial prices in the Paddle dashboard; keep `days` in sync.
+   */
+  trial: {
+    days: 7,
+    label: "7 days",
+  },
 } as const;
 
 export const platforms = [

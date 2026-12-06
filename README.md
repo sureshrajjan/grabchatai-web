@@ -31,6 +31,10 @@ Paddle is the Merchant of Record. Start in a sandbox account (sandbox-vendors.pa
 
 1. **Catalog → Products**: create one product "GrabChatAI Pro" with two recurring prices, monthly and yearly, matching `site.ts`.
    Put the `pri_…` IDs in `PADDLE_PRICE_ID_MONTHLY` / `PADDLE_PRICE_ID_YEARLY`.
+   *Free trial (optional):* add two more prices with the same amounts and set **Trial period** to 7 days on each
+   (payment method required). Put their IDs in `PADDLE_PRICE_ID_MONTHLY_TRIAL` / `PADDLE_PRICE_ID_YEARLY_TRIAL`. Checkout
+   uses the trial price for a customer's first subscription; returning customers get the normal price. A plan whose
+   trial ID is empty has no trial.
 2. **Developer tools → Authentication**: create an API key (`PADDLE_API_KEY`, needs read/write on customers, transactions,
    subscriptions, customer portal sessions) and a client-side token (`NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`).
 3. **Checkout → Checkout settings**: set the *default payment link* to `https://www.grabchatai.com/pricing`. Paddle needs it to

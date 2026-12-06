@@ -106,6 +106,23 @@ export const emails = {
     );
   },
 
+  trialStarted(c: Customer, planName: string, trialEndsAt?: string | null) {
+    const ends = formatDate(trialEndsAt);
+    return build(
+      c.email,
+      `Your ${site.name} Pro free trial has started`,
+      [
+        greeting(c),
+        `Your free trial of <strong>${escapeHtml(planName)}</strong> is active, so every Pro feature is unlocked.`,
+        `Pro is linked to your account <strong>${escapeHtml(c.email)}</strong>. Stay signed in to ${escapeHtml(site.domain)} in Chrome and the ${escapeHtml(site.name)} extension turns on Pro automatically.`,
+        ends
+          ? `Your trial ends on <strong>${ends}</strong>. Paddle, our payment provider, will charge your plan price then and your subscription renews automatically. To avoid being charged, cancel before that date on your account page.`
+          : `When your trial ends, Paddle, our payment provider, will charge your plan price and your subscription renews automatically. To avoid being charged, cancel before the trial ends on your account page.`,
+      ],
+      { label: "Manage your subscription", href: `${site.url}/account` },
+    );
+  },
+
   proCancelled(c: Customer) {
     return build(c.email, `Your ${site.name} Pro subscription was cancelled`, [
       greeting(c),

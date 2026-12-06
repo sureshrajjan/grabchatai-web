@@ -32,6 +32,7 @@ function planName(priceId: string | undefined) {
 /** The customer email to send for this event, if any. Paddle already sends receipts and invoices. */
 async function emailFor(event: EventEntity): Promise<Email | null> {
   switch (event.eventType) {
+    case EventName.SubscriptionTrialing:
     case EventName.SubscriptionActivated:
     case EventName.SubscriptionCanceled:
     case EventName.SubscriptionPastDue:
@@ -45,6 +46,8 @@ async function emailFor(event: EventEntity): Promise<Email | null> {
   const c = { email };
 
   switch (event.eventType) {
+    case EventName.SubscriptionTrialing:
+      return emails.trialStarted(c, planName(sub.items[0]?.price?.id), sub.currentBillingPeriod?.endsAt ?? sub.nextBilledAt);
     case EventName.SubscriptionActivated:
       return emails.proWelcome(c, planName(sub.items[0]?.price?.id), sub.nextBilledAt);
     case EventName.SubscriptionCanceled:

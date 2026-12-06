@@ -32,10 +32,28 @@ export function getPriceId(plan: PaidPlan): string | undefined {
   return map[plan];
 }
 
-/** The plan a Paddle price belongs to. */
+/**
+ * The same plans with a free trial set on the price in the Paddle dashboard
+ * (Catalog → Products → price → Trial period). Unset = no trial for that plan.
+ */
+export function getTrialPriceId(plan: PaidPlan): string | undefined {
+  const map: Record<PaidPlan, string | undefined> = {
+    pro_monthly: process.env.PADDLE_PRICE_ID_MONTHLY_TRIAL,
+    pro_yearly: process.env.PADDLE_PRICE_ID_YEARLY_TRIAL,
+  };
+  return map[plan];
+}
+
+/** Every configured trial price ID. */
+export function trialPriceIds(): string[] {
+  return [getTrialPriceId("pro_monthly"), getTrialPriceId("pro_yearly")].filter((id): id is string => !!id);
+}
+
+/** The plan a Paddle price belongs to (trial prices included). */
 export function planForPrice(priceId: string | undefined): PaidPlan | "unknown" {
-  if (priceId && priceId === getPriceId("pro_yearly")) return "pro_yearly";
-  if (priceId && priceId === getPriceId("pro_monthly")) return "pro_monthly";
+  if (!priceId) return "unknown";
+  if (priceId === getPriceId("pro_yearly") || priceId === getTrialPriceId("pro_yearly")) return "pro_yearly";
+  if (priceId === getPriceId("pro_monthly") || priceId === getTrialPriceId("pro_monthly")) return "pro_monthly";
   return "unknown";
 }
 

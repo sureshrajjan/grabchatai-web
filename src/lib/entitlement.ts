@@ -39,6 +39,8 @@ export type Entitlement = {
   until: string | null;
   /** True when Pro will end at `until` instead of renewing. */
   cancelled: boolean;
+  /** In the free trial: nothing charged yet; the first charge is at `until` unless cancelled. */
+  trialing: boolean;
   checkedAt: string;
 };
 
@@ -78,7 +80,7 @@ function renews(rec: SubscriptionRecord) {
 export function computeEntitlement(meta: BillingMetadata | undefined, now = Date.now()): Entitlement {
   const granting = Object.values(meta?.subscriptions ?? {}).filter(grantsPro);
   const checkedAt = new Date(now).toISOString();
-  if (granting.length === 0) return { pro: false, plan: "free", until: null, cancelled: false, checkedAt };
+  if (granting.length === 0) return { pro: false, plan: "free", until: null, cancelled: false, trialing: false, checkedAt };
 
   // With several subscriptions, report the one that lasts longest.
   const best = granting.reduce((a, b) => (Date.parse(b.periodEnd ?? "") > Date.parse(a.periodEnd ?? "") ? b : a));
@@ -87,6 +89,7 @@ export function computeEntitlement(meta: BillingMetadata | undefined, now = Date
     plan: best.plan === "unknown" ? "pro_monthly" : best.plan,
     until: best.periodEnd,
     cancelled: !granting.some(renews),
+    trialing: best.status === "trialing",
     checkedAt,
   };
 }

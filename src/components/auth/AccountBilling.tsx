@@ -107,7 +107,11 @@ export function AccountBilling({ initial }: { initial: Entitlement | null }) {
             <p className="mt-1 text-sm text-slate-600">
               {!ent.pro
                 ? "Unlimited Markdown export with daily PDF, Word and Notion limits."
-                : ent.cancelled
+                : ent.trialing && !ent.cancelled
+                  ? until
+                    ? `Free trial. Your first payment is charged on ${until} unless you cancel before then.`
+                    : "Free trial. Your first payment is charged when the trial ends unless you cancel before then."
+                  : ent.cancelled
                   ? until
                     ? `Cancelled. Pro stays active until ${until}, then your account moves to Free.`
                     : "Cancelled. Pro ends at the end of the current billing period."
@@ -117,7 +121,7 @@ export function AccountBilling({ initial }: { initial: Entitlement | null }) {
             </p>
           </div>
           {ent.pro ? (
-            <Pill tone={ent.cancelled ? "slate" : "green"}>{ent.cancelled ? "Ends soon" : "Active"}</Pill>
+            <Pill tone={ent.cancelled ? "slate" : "green"}>{ent.cancelled ? "Ends soon" : ent.trialing ? "Free trial" : "Active"}</Pill>
           ) : (
             <Pill tone="slate">Free</Pill>
           )}
@@ -157,7 +161,9 @@ export function AccountBilling({ initial }: { initial: Entitlement | null }) {
         <Card>
           <h2 className="font-semibold text-slate-900">Cancel subscription</h2>
           <p className="mt-1 text-sm leading-6 text-slate-600">
-            You won&apos;t be charged again. Pro stays active until {until ?? "the end of the period you paid for"}, then
+            {ent.trialing
+              ? <>You won&apos;t be charged. Pro stays active until your trial ends{until ? ` on ${until}` : ""}, then</>
+              : <>You won&apos;t be charged again. Pro stays active until {until ?? "the end of the period you paid for"}, then</>}{" "}
             your account moves to the Free plan. Your folders, prompts and exports stay on your device.
           </p>
           {!confirming ? (
