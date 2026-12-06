@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Accordion, Container, PageHero, Pill } from "@/components/ui";
 import { PricingPlans } from "@/components/marketing/PricingPlans";
 import { faqBilling } from "@/content/faq";
+import { trialPriceIds } from "@/lib/paddle";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
   title: "Pricing — Free and Pro Plans",
-  description: "GrabChatAI pricing: a free plan with unlimited Markdown export, and Pro for unlimited PDF, Word, Notion sync and bulk export.",
+  description: `GrabChatAI pricing: a free plan with unlimited Markdown export, and Pro for unlimited PDF, Word, Notion sync and bulk export. Try Pro free for ${site.trial.days} days.`,
 };
 
 const rows: [string, string, string][] = [
@@ -24,13 +26,18 @@ const rows: [string, string, string][] = [
 ];
 
 export default function PricingPage() {
+  const hasTrial = trialPriceIds().length > 0;
   return (
     <>
       <PageHero
         compact
         badge={<Pill>Pricing</Pill>}
         title="Upgrade to Pro, save hours every week"
-        intro="Start free with unlimited Markdown export. Go Pro for unlimited PDF, Word, Notion sync and bulk export."
+        intro={
+          hasTrial
+            ? `Start free with unlimited Markdown export. Try Pro free for ${site.trial.days} days: unlimited PDF, Word, Notion sync and bulk export.`
+            : "Start free with unlimited Markdown export. Go Pro for unlimited PDF, Word, Notion sync and bulk export."
+        }
       />
       <Container className="pb-16 pt-6 sm:pt-8">
         <PricingPlans />

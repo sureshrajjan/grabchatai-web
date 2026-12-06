@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { Avatar } from "@/components/auth/AccountMenu";
+import { useSelectedPlan } from "./PlanSelection";
 import { signInUrl, useAccount } from "@/lib/useAccount";
 
 /** Shows who is signed in above the plans, or a sign-in prompt. */
-export function PricingAccountBar() {
+export function PricingAccountBar({ trialDays }: { trialDays?: number }) {
   const { status, user } = useAccount();
+  const selected = useSelectedPlan();
+  const next = selected ? `/pricing?plan=${selected}` : "/pricing";
   if (status === "loading") return <div className="mb-6 h-[46px]" aria-hidden="true" />;
 
   return (
@@ -21,14 +24,18 @@ export function PricingAccountBar() {
             </span>
           </span>
           <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
-            Signed in · choose a plan
+            {trialDays ? `Signed in · start your ${trialDays}-day free trial` : "Signed in · choose a plan"}
           </span>
         </>
       ) : (
         <>
-          <span className="text-slate-600">Sign in or create an account to upgrade to Pro.</span>
+          <span className="text-slate-600">
+            {trialDays
+              ? `Sign in or create an account to try Pro free for ${trialDays} days.`
+              : "Sign in or create an account to upgrade to Pro."}
+          </span>
           <Link
-            href={signInUrl("/pricing")}
+            href={signInUrl(next)}
             className="flex shrink-0 items-center gap-2 rounded-xl border border-slate-300 px-3 py-1.5 font-semibold text-slate-900 hover:bg-slate-50"
           >
             Sign in

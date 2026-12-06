@@ -11,7 +11,9 @@ export default function CheckoutSuccessPage() {
       <Icon.CheckCircle className="mx-auto h-14 w-14 text-emerald-500" />
       <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-900">Welcome to Pro!</h1>
       <p className="mx-auto mt-4 max-w-lg leading-7 text-slate-600">
-        Paddle is confirming your payment. You’ll get a receipt by email in a few minutes. Pro is linked to the
+        Paddle is confirming your subscription. You’ll get an email in a few minutes. If you started the{" "}
+        {site.trial.days}-day free trial, nothing is charged until it ends, and you can cancel any time before then from{" "}
+        <a href="/account" className="font-medium text-brand-600 hover:underline">Account &amp; billing</a>. Pro is linked to the
         account you’re signed in with: the {site.name} extension picks it up automatically and shows a <strong>Pro</strong>{" "}
         badge. If it still shows Free, click your profile picture in the extension and choose <strong>Check now</strong>.
       </p>

@@ -1,9 +1,12 @@
+import Link from "next/link";
 import { Accordion, Container, IconTile, Section, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/ui/icons";
 import { InstallButton } from "@/components/marketing/InstallButton";
 import { PlatformStrip } from "@/components/marketing/PlatformStrip";
 import { FeatureRow } from "@/components/marketing/FeatureRow";
 import { PricingPlans } from "@/components/marketing/PricingPlans";
+import { trialPriceIds } from "@/lib/paddle";
+import { site } from "@/lib/site";
 import { CtaBanner } from "@/components/marketing/CtaBanner";
 import {
   ExportPopupMock,
@@ -67,6 +70,7 @@ const benefits = [
 ];
 
 export default function HomePage() {
+  const hasTrial = trialPriceIds().length > 0;
   return (
     <>
       <JsonLd data={softwareJsonLd} />
@@ -88,6 +92,15 @@ export default function HomePage() {
           <div className="mt-10 flex justify-center">
             <InstallButton />
           </div>
+          {hasTrial && (
+            <p className="mt-4 text-sm text-slate-600">
+              Free to install.{" "}
+              <Link href="/pricing" className="font-semibold text-brand-600 hover:underline">
+                Try Pro free for {site.trial.days} days
+              </Link>
+              , cancel anytime.
+            </p>
+          )}
           <div className="mt-14">
             <PlatformStrip />
           </div>
@@ -136,7 +149,11 @@ export default function HomePage() {
 
       {/* Pricing */}
       <Section id="pricing">
-        <SectionHeading eyebrow="Pricing" title="Free to start. Pro when you need more." />
+        <SectionHeading
+          eyebrow="Pricing"
+          title="Free to start. Pro when you need more."
+          intro={hasTrial ? `Try Pro free for ${site.trial.days} days. Cancel anytime before the trial ends and you won't be charged.` : undefined}
+        />
         <div className="mt-12">
           <PricingPlans />
         </div>
